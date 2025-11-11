@@ -1,0 +1,34 @@
+﻿<UserControl x:Class="WpfApp4.ScoreBoard"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Name="root"
+             Height="80" Width="200">
+
+    <Border Background="#F9D44D" CornerRadius="30" Padding="30,10">
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition/>
+                <ColumnDefinition Width="2"/>
+                <ColumnDefinition/>
+            </Grid.ColumnDefinitions>
+
+            <!-- ניקוד שמאלי -->
+            <TextBlock Text="{Binding score.homeScore}"
+                       FontSize="36" FontWeight="Bold" Foreground="Black"
+                       HorizontalAlignment="Center" VerticalAlignment="Center"
+                       Grid.Column="0"/>
+
+            <!-- קו הפרדה -->
+            <Line X1="0" Y1="0" X2="0" Y2="1"
+                  Stretch="Fill"
+                  Stroke="Black" StrokeThickness="2"
+                  HorizontalAlignment="Center" Grid.Column="1"/>
+
+            <!-- ניקוד ימני -->
+            <TextBlock Text="{Binding score.awayScore}"
+                       FontSize="36" FontWeight="Bold" Foreground="Black"
+                       HorizontalAlignment="Center" VerticalAlignment="Center"
+                       Grid.Column="2"/>
+        </Grid>
+    </Border>
+</UserControl>
